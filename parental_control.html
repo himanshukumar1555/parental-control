@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parental Control Dashboard</title>
+  <style>
+    /* Background Gradient */
+    body {
+      margin: 0;
+      font-family: Poppins, sans-serif;
+      background: linear-gradient(135deg, #3b82f6, #9333ea);
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      color: white;
+      padding: 18px 40px;
+      font-size: 27px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      width: 260px;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      padding-top: 20px;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .sidebar a {
+      display: block;
+      padding: 16px 25px;
+      font-size: 18px;
+      color: #ffffff;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .sidebar a:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-left: 6px solid #fff;
+      padding-left: 34px;
+    }
+
+    /* Content Area */
+    .content {
+      margin-left: 280px;
+      padding: 30px 40px;
+      min-height: 100vh;
+      color: white;
+    }
+
+    /* Card / Glassmorphism */
+    .card {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(18px);
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 28px;
+      margin-bottom: 28px;
+      animation: fade 0.4s ease;
+    }
+    @keyframes fade {
+      from {opacity: 0; transform: translateY(8px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-size: 24px;
+    }
+
+    /* Inputs */
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* Buttons */
+    button {
+      background: #ffffff;
+      color: #000;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      background: #e8e8e8;
+    }
+
+    /* Notification Alert */
+    .alert {
+      background: #ffe7e7;
+      color: #b91c1c;
+      padding: 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>🔐 Parental Control Dashboard</header>
+
+<div class="sidebar">
+  <a onclick="show('dashboard')">🏠 Dashboard</a>
+  <a onclick="show('screen')">⏱ Screen Time Report</a>
+  <a onclick="show('usage')">📊 App Usage Analytics</a>
+  <a onclick="show('blocker')">🚫 Harmful App Blocker</a>
+  <a onclick="show('blacklist')">🌐 Website Blacklist</a>
+  <a onclick="show('alerts')">🔔 Alerts & Notifications</a>
+  <a onclick="show('gps')">📍 GPS Tracking (Consent)</a>
+  <a onclick="show('summary')">📄 Activity Summary</a>
+</div>
+
+<div class="content">
+
+  <div id="alertBox" class="alert"></div>
+
+  <div id="dashboard" class="card">
+    <h2>📌 Overview</h2>
+    <p>Welcome to the Parental Control System — manage screen time, block harmful content and view activity reports.</p>
+  </div>
+
+  <div id="screen" class="card" style="display:none;">
+    <h2>⏱ Screen Time Report</h2>
+    <button onclick="notify('Screen time report loaded successfully!')">Load Report</button>
+  </div>
+
+  <div id="usage" class="card" style="display:none;">
+    <h2>📊 App Usage Analytics</h2>
+    <button onclick="notify('App usage analytics refreshed!')">Refresh Analytics</button>
+  </div>
+
+  <div id="blocker" class="card" style="display:none;">
+    <h2>🚫 Harmful App Blocker</h2>
+    <input type="text" placeholder="Enter app name to block">
+    <button onclick="notify('App successfully added to block list!')">Block App</button>
+  </div>
+
+  <div id="blacklist" class="card" style="display:none;">
+    <h2>🌐 Website Blacklist</h2>
+    <input type="text" placeholder="Enter website to block">
+    <button onclick="notify('Website successfully added to blacklist!')">Add Website</button>
+  </div>
+
+  <div id="alerts" class="card" style="display:none;">
+    <h2>🔔 Send Alert / Notification</h2>
+    <textarea placeholder="Type notification message here..."></textarea>
+    <button onclick="notify('Notification sent successfully!')">Send Alert</button>
+  </div>
+
+  <div id="gps" class="card" style="display:none;">
+    <h2>📍 GPS Tracking (Consent)</h2>
+    <button onclick="notify('GPS location request sent!')">Request Location</button>
+  </div>
+
+  <div id="summary" class="card" style="display:none;">
+    <h2>📄 Activity Summary Report</h2>
+    <button onclick="notify('Activity summary generated!')">Generate Summary</button>
+  </div>
+
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll(".card").forEach(card => card.style.display = "none");
+    document.getElementById(id).style.display = "block";
+  }
+  function notify(msg) {
+    const box = document.getElementById("alertBox");
+    box.innerHTML = msg;
+    box.style.display = "block";
+    setTimeout(() => box.style.display = "none", 2500);
+  }
+</script>
+
+</body>
+</html>
